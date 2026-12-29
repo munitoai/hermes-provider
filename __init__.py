@@ -85,6 +85,8 @@ class MunitoProfile(ProviderProfile):
 def munito_profile(provider: str) -> MunitoProfile:
     host = DATA["providers"][provider]
     models = [model for model in DATA["models"] if provider in model["price"]]
+    # The host lists a gated model only for a key with access, so the list for a failed fetch leaves it out.
+    public = tuple(model["id"] for model in models if not model.get("gated"))
     return MunitoProfile(
         name=provider,
         display_name=host["name"],
@@ -93,9 +95,10 @@ def munito_profile(provider: str) -> MunitoProfile:
         env_vars=(API_KEY_ENV,),
         base_url=host["baseUrl"],
         auth_type="api_key",
-        default_aux_model="qwen/qwen3.8-27b",
-        # The host lists a gated model only for a key with access, so the list for a failed fetch leaves it out.
-        fallback_models=tuple(model["id"] for model in models if not model.get("gated")),
+        # The side model writes titles and summaries. It is the first public model of models.json, and the check in
+        # CI keeps each model of models.json on sale, so the side model is never a retired ID.
+        default_aux_model=public[0],
+        fallback_models=public,
         supports_prompt_cache_key=True,
         supports_vision_tool_messages=False,
         model_capabilities={
