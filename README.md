@@ -30,11 +30,13 @@ Both use the same key.
 
 | Model | Context | Input |
 |---|---|---|
-| `zai-org/glm-5.3-flash` | 1,048,576 | Text, images |
-| `deepseek-ai/deepseek-v4-flash` | 1,048,576 | Text |
+| `deepseek-ai/deepseek-v4.1-flash-1214` | 1,048,576 | Text, images |
+| `munito/deepseek-v4.1-flash-1017-abliterated` | 1,048,576 | Text, images |
 | `deepseek-ai/deepseek-v4.1-flash-1017` | 1,048,576 | Text, images |
-| `qwen/qwen3.8-27b` | 262,144 | Text, images |
-| `aleph-alpha/kolibri-1` | 1,048,576 | Text |
+
+DeepSeek-V4.1-Flash-1214 is the recommended model. Hermes also uses it for side tasks, such as titles and summaries.
+DeepSeek-V4.1-Flash-1017 is deprecated: on 2027-01-05 its ID becomes an alias of DeepSeek-V4.1-Flash-1214. Use DeepSeek-V4.1-Flash-1214 instead.
+The plugin does not add a model that is already deprecated. See [Deprecations](https://docs.munito.ai/deprecations).
 
 The prices are at [docs.munito.ai/models](https://docs.munito.ai/models).
 A model with gated access shows in Hermes only for an organization that has access to it.
@@ -43,7 +45,7 @@ A check in CI compares `models.json` with the Munito AI API each day.
 ## Reasoning
 
 The plugin sends the effort of Hermes as `reasoning_effort`. Munito AI moves each level to the nearest level that the model has.
-When you turn reasoning off, the plugin sends `none`: the model stops its reasoning, and a model that always reasons, such as GLM-5.3-Flash, runs its lowest level.
+When you turn reasoning off, the plugin sends `none`, and the model stops its reasoning.
 See [Reasoning models](https://docs.munito.ai/reasoning).
 
 ## What the plugin does

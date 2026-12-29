@@ -6,6 +6,9 @@ Each host of models.json serves a public feed at ``<baseUrl>/models/openrouter``
 limits, the input types, the reasoning levels and the standard prices of each model that the host sells. A model
 belongs in models.json when it calls tools and its context window is not below the minimum of Hermes Agent. A
 model marked ``gated`` is absent from the public feed, so the check cannot compare its values.
+
+``omitted`` in models.json names each model that the plugin does not list on purpose, with the reason, such as a
+deprecated model. The check does not ask for such a model, and it fails when no host sells it any more.
 """
 
 from __future__ import annotations
@@ -71,10 +74,16 @@ def differences(data: dict[str, Any], feeds: dict[str, dict[str, dict[str, Any]]
     """Each difference between models.json and the feeds, as one sentence."""
     found: list[str] = []
     listed = {model["id"]: model for model in data["models"]}
+    omitted = data.get("omitted", {})
     for provider, feed in feeds.items():
         for model_id, sold in feed.items():
-            if sold["tools"] and sold["context"] >= MIN_CONTEXT and model_id not in listed:
+            if sold["tools"] and sold["context"] >= MIN_CONTEXT and model_id not in listed and model_id not in omitted:
                 found.append(f"{model_id}: {provider} sells it, and models.json does not have it")
+    for model_id in omitted:
+        if model_id in listed:
+            found.append(f"{model_id}: models.json lists it and omits it, so remove one of the two")
+        elif not any(model_id in feed for feed in feeds.values()):
+            found.append(f"{model_id}: no host sells it, so remove it from omitted")
     for model_id, model in listed.items():
         sellers = [provider for provider, feed in feeds.items() if model_id in feed]
         if model.get("gated"):

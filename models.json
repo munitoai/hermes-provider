@@ -1,33 +1,36 @@
 {
-  "checked": "2026-11-18",
-  "sources": ["https://docs.munito.ai/models", "https://docs.munito.ai/reasoning"],
+  "checked": "2026-12-29",
+  "sources": ["https://docs.munito.ai/models", "https://docs.munito.ai/reasoning", "https://docs.munito.ai/deprecations"],
   "providers": {
     "munito": { "name": "Munito AI", "baseUrl": "https://api.munito.ai/inference/v1" },
     "munito-eu": { "name": "Munito AI (EU)", "baseUrl": "https://api.eu.munito.ai/inference/v1" }
   },
+  "omitted": {
+    "thinkingmachines/inkling-2-mini": "Deprecated. On 2027-01-05 its ID becomes an alias of deepseek-ai/deepseek-v4.1-flash-1214."
+  },
   "models": [
     {
-      "id": "zai-org/glm-5.3-flash",
-      "name": "GLM-5.3-Flash",
+      "id": "deepseek-ai/deepseek-v4.1-flash-1214",
+      "name": "DeepSeek-V4.1-Flash-1214",
       "context": 1048576,
       "maxOutput": 943718,
       "input": ["text", "image"],
-      "efforts": ["low", "high", "max"],
+      "efforts": ["none", "low", "high", "max"],
       "price": {
-        "munito": { "input": 0.13, "cachedInput": 0.027, "output": 0.45 },
-        "munito-eu": { "input": 0.15, "cachedInput": 0.03, "output": 0.5 }
+        "munito": { "input": 0.23, "cachedInput": 0.0045, "output": 0.9 },
+        "munito-eu": { "input": 0.3, "cachedInput": 0.01, "output": 1.2 }
       }
     },
     {
-      "id": "deepseek-ai/deepseek-v4-flash",
-      "name": "DeepSeek-V4-Flash",
+      "id": "munito/deepseek-v4.1-flash-1017-abliterated",
+      "name": "DeepSeek-V4.1-Flash-1017 Abliterated",
       "context": 1048576,
       "maxOutput": 943718,
-      "input": ["text"],
+      "input": ["text", "image"],
       "efforts": ["none", "low", "high", "max"],
       "price": {
-        "munito": { "input": 0.099, "cachedInput": 0.019, "output": 0.25 },
-        "munito-eu": { "input": 0.11, "cachedInput": 0.022, "output": 0.28 }
+        "munito": { "input": 0.3, "cachedInput": 0.02, "output": 1.0 },
+        "munito-eu": { "input": 0.3, "cachedInput": 0.02, "output": 1.0 }
       }
     },
     {
@@ -40,43 +43,6 @@
       "price": {
         "munito": { "input": 0.27, "cachedInput": 0.0054, "output": 1.0 },
         "munito-eu": { "input": 0.3, "cachedInput": 0.006, "output": 1.2 }
-      }
-    },
-    {
-      "id": "munito/deepseek-v4.1-flash-1017-abliterated",
-      "name": "DeepSeek-V4.1-Flash-1017 Abliterated",
-      "gated": true,
-      "context": 1048576,
-      "maxOutput": 943718,
-      "input": ["text"],
-      "efforts": ["none", "low", "high", "max"],
-      "price": {
-        "munito": { "input": 0.3, "cachedInput": 0.02, "output": 1.0 },
-        "munito-eu": { "input": 0.3, "cachedInput": 0.02, "output": 1.0 }
-      }
-    },
-    {
-      "id": "qwen/qwen3.8-27b",
-      "name": "Qwen3.8-27B",
-      "context": 262144,
-      "maxOutput": 235929,
-      "input": ["text", "image"],
-      "efforts": ["none", "low", "medium", "xhigh"],
-      "price": {
-        "munito": { "input": 0.18, "cachedInput": 0.05, "output": 2.4 },
-        "munito-eu": { "input": 0.2, "cachedInput": 0.11, "output": 2.7 }
-      }
-    },
-    {
-      "id": "aleph-alpha/kolibri-1",
-      "name": "Kolibri 1",
-      "context": 1048576,
-      "maxOutput": 943718,
-      "input": ["text"],
-      "efforts": ["none", "low", "medium", "high"],
-      "price": {
-        "munito": { "input": 0.13, "cachedInput": 0.078, "output": 0.51 },
-        "munito-eu": { "input": 0.16, "cachedInput": 0.094, "output": 0.56 }
       }
     }
   ]
